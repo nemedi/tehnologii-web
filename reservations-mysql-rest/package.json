@@ -10,6 +10,6 @@
 		"swagger-ui-express": "^5.0.1"
 	},
 	"scripts": {
-		"server": "node server.js"
+		"start": "node server.js"
 	}
 }

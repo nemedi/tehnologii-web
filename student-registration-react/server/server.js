@@ -25,7 +25,7 @@ const handle = action => async (request, response) => {
 };
 
 express()
-	.use(express.static('../dist'))
+	.use(express.static('../client/dist'))
 	.use(express.json())
 	.get('/api/students', handle(async (request, response) => {
 		const students = await getStudents();

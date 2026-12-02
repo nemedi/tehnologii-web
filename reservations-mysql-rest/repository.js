@@ -2,11 +2,11 @@ const Sequelize = require('sequelize');
 const settings = require('./repository.json');
 
 const sequelize = new Sequelize(
-	settings.database,
-	settings.user,
-	settings.password, {
-		host: settings.host,
-		port: settings.port,
+	process.env.DB_NAME || settings.database,
+	process.env.DB_USER || settings.user,
+	process.env.DB_PASSWORD || settings.password, {
+		host: process.env.DB_HOST || settings.host,
+		port: process.env.DB_PORT || settings.port,
 		dialect: settings.dialect
 	}
 );
