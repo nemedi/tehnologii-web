@@ -1,15 +1,15 @@
-import React, {createContext} from 'react';
+import React, {createContext, useRef} from 'react';
 import {useDispatch} from 'react-redux';
 import {ENDPOINT, JOIN, EXIT, CHAT} from './constants';
 import {receive} from './actions'
 const WebSocketContext = createContext(null);
 export {WebSocketContext};
 export default function({children}) {
-	let user;
-	let socket;
+	const userRef = useRef();
+	const socketRef = useRef();
 	const dispatch = useDispatch();
-	if (!socket) {
-		socket = new WebSocket(ENDPOINT);
+	if (!socketRef.current) {
+		const socket = socketRef.current = new WebSocket(ENDPOINT);
 		socket.binaryType = 'blob';
 		socket.onmessage = event => {
 			if (event.data instanceof Blob) {
@@ -26,13 +26,13 @@ export default function({children}) {
 	function setUser(name) {
 		const request = name
 			? {type: JOIN, user: name}
-			: {type: EXIT, user};
-		socket.send(JSON.stringify(request));
-		user = name;
+			: {type: EXIT, user: userRef.current};
+		socketRef.current.send(JSON.stringify(request));
+		userRef.current = name;
 	}
 	function sendMessage(text) {
-		const message = {type: CHAT, from: user, text};
-		socket.send(JSON.stringify(message));
+		const message = {type: CHAT, from: userRef.current, text};
+		socketRef.current.send(JSON.stringify(message));
 	}
 	return (
 		<WebSocketContext.Provider value={{setUser, sendMessage}}>

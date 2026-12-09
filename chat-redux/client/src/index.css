@@ -1,62 +1,154 @@
-body {
-  background-color: #666;
+:root {
+  --bg: #2b2f36;
+  --surface: #f5f6f8;
+  --border: #d5d8de;
+  --text: #22262c;
+  --muted: #5a6270;
+  --focus: #4a7fd4;
+  --me-bg: #d7f0d9;
+  --me-border: #8bc78f;
+  --other-bg: #dde4f8;
+  --other-border: #9aaee6;
+  --admin-bg: #f6e3e3;
+  --admin-border: #d6a0a0;
+  --join: #4f9a56;
+  --join-dark: #3b7a41;
+  --exit: #b85c5c;
+  --exit-dark: #964545;
+  --radius: 0.75rem;
 }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.4;
+}
+
+.container {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
 form {
   display: flex;
   flex-direction: column;
-  background-color: #eee;
-  padding: 1em;
-  margin: 1em;
-  border-radius: 1em;
+  gap: 0.5rem;
+  background-color: var(--surface);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
 }
+
+label {
+  font-weight: 600;
+  color: var(--muted);
+}
+
 input {
-  padding: 0.5em;
-  margin: 0.5em;
+  font: inherit;
+  padding: 0.6em 0.8em;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--text);
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
+
+input:focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px rgba(74, 127, 212, 0.25);
+}
+
+input[readonly] {
+  background: #eceef2;
+  color: var(--muted);
+}
+
 input[type=button] {
+  align-self: flex-start;
   width: 10em;
   color: #fff;
-  border-radius: 0.5em;
-  
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.05s;
 }
+
+input[type=button]:active {
+  transform: translateY(1px);
+}
+
 input[type=button][value=Join] {
-  background-color: #696;
-  border: 1px solid #363;
+  background-color: var(--join);
+  border-color: var(--join-dark);
 }
+
+input[type=button][value=Join]:hover {
+  background-color: var(--join-dark);
+}
+
 input[type=button][value=Exit] {
-  background-color: #966;
-  border: 1px solid #633;
+  background-color: var(--exit);
+  border-color: var(--exit-dark);
 }
-div.text {
-  padding: 1em;
-  margin: 0.5em;
-  border-radius: 0.5em;
+
+input[type=button][value=Exit]:hover {
+  background-color: var(--exit-dark);
 }
+
 div.messages {
-  overflow: vertical;
   display: flex;
   flex-direction: column;
+  gap: 0.5rem;
   width: 100%;
+  max-height: 60vh;
+  overflow-y: auto;
+  margin-top: 0.5rem;
+  padding: 0.25rem;
 }
-div.me, div.other, div.admin {
-  margin: 0.5em;
-  padding: 1em;
+
+div.text {
+  max-width: 80%;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
 }
+
 div.me {
-  align-self: flex-start;
-  background-color: #9c9;
-  border-color: #6a6;
-}
-div.other {
   align-self: flex-end;
-  background-color: #99c;
-  border-color: #66a;
+  background-color: var(--me-bg);
+  border-color: var(--me-border);
+  border-bottom-right-radius: 0.2rem;
 }
+
+div.other {
+  align-self: flex-start;
+  background-color: var(--other-bg);
+  border-color: var(--other-border);
+  border-bottom-left-radius: 0.2rem;
+}
+
 div.admin {
   align-self: center;
-  background-color: #c99;
-  border-color: #a66;
+  max-width: 100%;
+  background-color: var(--admin-bg);
+  border-color: var(--admin-border);
+  font-size: 0.875em;
+  font-style: italic;
+  text-align: center;
 }
+
 label.messages {
   font-size: 1.5em;
 }
