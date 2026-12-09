@@ -1,23 +1,26 @@
-import React, {useState, useEffect} from 'react';
+import React, {useEffect} from 'react';
+import {useDispatch, useStoreState} from './store';
+import {getSessionsByRoom} from './api';
 import SessionRow from './SessionRow';
 
 function RoomColumn(properties) {
-	const [sessions, setSessions] = useState([]);
+	const dispatch = useDispatch();
+	const sessions = useStoreState().sessionsByRoom[properties.room.id] || [];
 	const style = {
 		width: `${properties.width}%`,
 	};
 	const loadSessions = async (roomId) => {
-		const response = await fetch(`/models/sessions?roomId=${roomId}`);
-		if (response.status === 200) {
-			setSessions(await response.json());
+		const loaded = await getSessionsByRoom(roomId);
+		if (loaded) {
+			dispatch({type: 'sessions/loaded', roomId, sessions: loaded});
 		}
 	};
-	useEffect(() => {loadSessions(properties.room.id);}, [properties.room.id]);
+	useEffect(() => {loadSessions(properties.room.id);}, [properties.room.id]); // eslint-disable-line react-hooks/exhaustive-deps
 	return (
 		<div className={`column background${properties.index % 4 + 1}`} style={style}>
 			<p className="column-title">
 				<a href={`#/rooms/${properties.room.id}`}>{properties.room.name}</a>
-				<a href={`#/sessions/new?roomId=${properties.room.id}`} className="add">+</a>
+				<a href={`#/sessions/new?roomId=${properties.room.id}`} className="add" title="Add session" aria-label="Add session">+</a>
 			</p>
 			<div className="cards">
 				{

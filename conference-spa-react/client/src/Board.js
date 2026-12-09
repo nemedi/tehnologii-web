@@ -1,12 +1,15 @@
-import {useState, useEffect} from 'react';
+import {useEffect} from 'react';
+import {useDispatch, useStoreState} from './store';
+import {rooms as roomsApi} from './api';
 import RoomColumn from './RoomColumn';
 
 function Board() {
-  const [rooms, setRooms] = useState([]);
+  const dispatch = useDispatch();
+  const {rooms} = useStoreState();
   const loadRooms = async () => {
-    const response = await fetch ('/models/rooms');
-    if (response.status === 200) {
-      setRooms(await response.json());
+    const loaded = await roomsApi.list();
+    if (loaded) {
+      dispatch({type: 'rooms/loaded', rooms: loaded});
     }
   };
   useEffect(() => {loadRooms();}, []);

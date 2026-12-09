@@ -6,9 +6,11 @@ import Board from './Board';
 import RoomForm from './RoomForm';
 import SessionForm from './SessionForm';
 import SpeakerForm from './SpeakerForm';
+import {StoreProvider} from './store';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
+  <StoreProvider>
   <HashRouter>
     <Routes>
       <Route path="/" element={<Board />} />
@@ -17,4 +19,5 @@ root.render(
       <Route path="/speakers/:speakerId" element={<SpeakerForm />} />
     </Routes>
   </HashRouter>
+  </StoreProvider>
 );

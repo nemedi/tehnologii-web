@@ -1,5 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {useParams, useNavigate} from "react-router-dom";
+import {speakers} from './api';
 import './confirmDialog';
 
 function SpeakerForm() {
@@ -12,46 +13,26 @@ function SpeakerForm() {
 	});
 	const loadSpeaker = async (speakerId) => {
 		if (speakerId && speakerId !== 'new') {
-			const response = await fetch(`/models/speakers/${speakerId}`);
-			if (response.status === 200) {
-				setSpeaker(await response.json());
+			const loaded = await speakers.get(speakerId);
+			if (loaded) {
+				setSpeaker(loaded);
 			}
 		}
 	}
 	useEffect(() => {loadSpeaker(speakerId);} , [speakerId]);	
 	async function saveSpeaker() {
-		if (speakerId === 'new') {
-			const response = await fetch(`/models/speakers`, {
-				method: 'POST',
-				headers: {
-					'Content-Type': 'application/json'
-				},
-				body: JSON.stringify(speaker)
-			});
-			if (response.status === 201) {
-				navigate('/');
-			}
-		} else {
-			const response = await fetch(`/models/speakers/${speakerId}`, {
-				method: 'PATCH',
-				headers: {
-					'Content-Type': 'application/json'
-				},
-				body: JSON.stringify(speaker)
-			});
-			if (response.status === 204) {
-				navigate('/');
-			}
+		const saved = speakerId === 'new'
+			? await speakers.create(speaker)
+			: await speakers.update(speakerId, speaker);
+		if (saved) {
+			navigate('/');
 		}
 	}
 	async function deleteSpeaker() {
 		if (speakerId && speakerId !== 'new'
 			&& await document.getElementById('dialog')
 				.confirmDialog('Are you sure you want to remove this speaker?')) {
-			const response = await fetch(`/models/speakers/${speakerId}`, {
-				method: 'DELETE'
-			});
-			if (response.status === 204) {
+			if (await speakers.remove(speakerId)) {
 				navigate('/');
 			}
 		}

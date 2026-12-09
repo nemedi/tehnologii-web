@@ -1,5 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import {useParams, useNavigate, useLocation} from "react-router-dom";
+import {sessions, speakers as speakersApi, rooms as roomsApi} from './api';
 import './confirmDialog';
 
 function SessionForm() {
@@ -20,22 +21,22 @@ function SessionForm() {
 	const [rooms, setRooms] = useState([]);
 	const loadSession = async (sessionId) => {
 		if (sessionId && sessionId !== 'new') {
-			const response = await fetch(`/models/sessions/${sessionId}`);
-			if (response.status === 200) {
-				setSession(await response.json());
+			const loaded = await sessions.get(sessionId);
+			if (loaded) {
+				setSession(loaded);
 			}
 		}
 	}
 	const loadSpeakers = async () => {
-		const response = await fetch(`/models/speakers`);
-		if (response.status === 200) {
-			setSpeakers(await response.json());
+		const loaded = await speakersApi.list();
+		if (loaded) {
+			setSpeakers(loaded);
 		}
 	};
 	const loadRooms = async () => {
-		const response = await fetch(`/models/rooms`);
-		if (response.status === 200) {
-			setRooms(await response.json());
+		const loaded = await roomsApi.list();
+		if (loaded) {
+			setRooms(loaded);
 		}
 	};
 	useEffect(() => {loadSpeakers();}, [speakers]);
@@ -47,38 +48,18 @@ function SessionForm() {
 		setSession(record);
 	}
 	async function saveSession() {
-		if (sessionId === 'new') {
-			const response = await fetch(`/models/sessions`, {
-				method: 'POST',
-				headers: {
-					'Content-Type': 'application/json'
-				},
-				body: JSON.stringify(session)
-			});
-			if (response.status === 201) {
-				navigate('/');
-			}
-		} else {
-			const response = await fetch(`/models/sessions/${sessionId}`, {
-				method: 'PATCH',
-				headers: {
-					'Content-Type': 'application/json'
-				},
-				body: JSON.stringify(session)
-			});
-			if (response.status === 204) {
-				navigate('/');
-			}
+		const saved = sessionId === 'new'
+			? await sessions.create(session)
+			: await sessions.update(sessionId, session);
+		if (saved) {
+			navigate('/');
 		}
 	}
 	async function deleteSession() {
 		if (session.id && sessionId !== 'new'
 			&& await document.getElementById('dialog')
 				.confirmDialog('Are you sure you want to remove this session?')) {
-			const response = await fetch(`/models/sessions/${sessionId}`, {
-				method: 'DELETE'
-			});
-			if (response.status === 204) {
+			if (await sessions.remove(sessionId)) {
 				navigate('/');
 			}
 		}

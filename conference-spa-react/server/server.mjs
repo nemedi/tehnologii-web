@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express, { json } from 'express';
 import cors from 'cors';
 import { initialize } from './repository.mjs';
@@ -10,7 +11,7 @@ express()
 		optionsSuccessStatus: 200
 	}))
 	.use(json())
-	.use(express.static('../client/build'))
+	.use(express.static('../client/dist'))
 	.use('/models', router)
 	.listen(PORT, async () => {
 		try {

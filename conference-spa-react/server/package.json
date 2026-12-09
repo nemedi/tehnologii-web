@@ -2,21 +2,26 @@
   "name": "conference-spa-react-server",
   "version": "1.0.0",
   "scripts": {
-    "development": "nodemon server.mjs",
-    "release": "node server.mjs"
+    "dev": "nodemon server.mjs",
+    "start": "node server.mjs"
   },
   "author": "Iulian ILIE-NEMEDI",
   "dependencies": {
-    "express": "^5.2.1",
-    "cors": "^2.8.5",
-    "sequelize": "^6.37.7",
-    "sqlite3": "^5.1.7",
-    "dotenv": "^17.2.3"
+    "express": "^5.3.0",
+    "cors": "^2.8.6",
+    "sequelize": "^6.37.8",
+    "sqlite3": "^6.0.1",
+    "dotenv": "^18.0.10"
   },
   "devDependencies": {
-    "nodemon": "^3.1.11"
+    "nodemon": "^3.1.14"
   },
   "nodemon": {
-    "ignore": ["repository.db"]
+    "ignore": [
+      "repository.db"
+    ]
+  },
+  "allowScripts": {
+    "sqlite3@6.0.1": true
   }
 }
