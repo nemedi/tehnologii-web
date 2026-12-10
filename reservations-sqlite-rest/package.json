@@ -2,8 +2,8 @@
   "name": "reservations-sqlite-rest",
   "version": "1.0.0",
   "scripts": {
-    "debug": "nodemon server.mjs",
-    "release": "node server.mjs"
+    "dev": "nodemon server.mjs",
+    "start": "node server.mjs"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
