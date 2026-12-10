@@ -1,3 +1,4 @@
-import {legacy_createStore as createStore} from 'redux';
+import { configureStore } from '@reduxjs/toolkit';
 import chatReducer from './reducers';
-export default createStore(chatReducer);
+
+export default configureStore({ reducer: chatReducer });
