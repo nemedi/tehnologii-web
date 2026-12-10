@@ -1,27 +1,35 @@
-import React from 'react';
-import { useState } from 'react';
+import React, { useReducer, useState } from 'react';
+
+function todosReducer(todos, action) {
+    switch (action.type) {
+        case 'add':
+            return [...todos, action.todo];
+        case 'remove':
+            return todos.filter((_, index) => index !== action.index);
+        default:
+            throw new Error(`Unknown action: ${action.type}`);
+    }
+}
 
 function TodoList({values}) {
-    
-    const [todos, setTodos] = useState(values);
+
+    const [todos, dispatch] = useReducer(todosReducer, values);
     const [todo, setTodo] = useState('');
-    
+
     function handleChange(e) {
         setTodo(e.target.value);
     };
 
     function handleAdd(e) {
         e.preventDefault();
-        setTodos([...todos, todo]);
+        dispatch({ type: 'add', todo });
         setTodo('');
     };
 
     function handleRemove(index) {
-        const newTodos = [...todos];
-        newTodos.splice(index, 1);
-        setTodos(newTodos);
+        dispatch({ type: 'remove', index });
     };
-      
+
     return (
         <div>
         <h1>Todo List</h1>
